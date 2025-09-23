@@ -1,21 +1,22 @@
 const mongoose = require('mongoose');
 
-const DataSchema = new mongoose.Schema({
-    nameWine:String,
-    describe:String,
-    harvest: String,
-    type: String,
-    grape: String,
-    country: String,
-    region: String,
-    winery: String,
-    minPrice: Number,
-    maxPrice: Number,
-    priceAvg: Number,
-    tagsHarm: Array
-},{
-    timestamps:true
+const ProductSchema = new mongoose.Schema({
+  nameWine: { type: String, required: true },
+  describe: { type: String },
+  harvest: { type: String },
+  type: { type: String },
+  grape: { type: String },
+  country: { type: String },
+  region: { type: String },
+  winery: { type: String },
+  minPrice: { type: Number, min: 0 },
+  maxPrice: { type: Number, min: 0 },
+  priceAvg: { type: Number, min: 0 },
+  tagsHarm: [{ type: String }]
+}, {
+  timestamps: true
 });
 
-const produtos = mongoose.model('Produtos',DataSchema);
-module.exports = produtos;
+const Product = mongoose.model('Product', ProductSchema);
+
+module.exports = Product;

@@ -1,10 +1,12 @@
 import React from 'react';
-import Link from '@material-ui/core/Link';
-import Typography from '@material-ui/core/Typography';
+import Typography from '@mui/material/Typography';
+import Link from '@mui/material/Link';
+import Box from '@mui/material/Box';
 
-export default function Copyright() {
-    return (
-      <Typography variant="body2" color="textSecondary" align="center">
+export default function Footer() {
+  return (
+    <Box sx={{ pt: 2, pb: 2 }}>
+      <Typography variant="body2" color="text.secondary" align="center">
         {'Copyright © '}
         <Link color="inherit" href="https://material-ui.com/">
           Wine
@@ -12,5 +14,6 @@ export default function Copyright() {
         {new Date().getFullYear()}
         {'.'}
       </Typography>
-    );
-  }
+    </Box>
+  );
+}

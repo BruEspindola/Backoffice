@@ -1,12 +1,12 @@
 import React from 'react';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemIcon from '@material-ui/core/ListItemIcon';
-import ListItemText from '@material-ui/core/ListItemText';
-import ListSubheader from '@material-ui/core/ListSubheader';
-import DashboardIcon from '@material-ui/icons/Dashboard';
-import ShoppingCartIcon from '@material-ui/icons/ShoppingCart';
-import PeopleIcon from '@material-ui/icons/People';
-import ExitToApp from '@material-ui/icons/ExitToApp';
+import ListItem from '@mui/material/ListItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import ListSubheader from '@mui/material/ListSubheader';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import PeopleIcon from '@mui/icons-material/People';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import Swal from 'sweetalert2';
 import api from '../services/api';
 import { getToken, logout } from '../services/auth';
@@ -39,35 +39,30 @@ export const secondaryListItems = (
     <ListSubheader inset>Config</ListSubheader>
     <ListItem button onClick={confirmExit}>
       <ListItemIcon>
-        <ExitToApp />
+        <ExitToAppIcon />
       </ListItemIcon>
       <ListItemText primary="Sair" />
     </ListItem>
   </div>
 );
 
-async function confirmExit(){
-
+async function confirmExit() {
   Swal.fire({
     title: 'Deseja sair do sistema?',
     icon: 'warning',
-    confirmButtonText:'Sim, sair',
+    confirmButtonText: 'Sim, sair',
     confirmButtonColor: '#3085d6',
     showCancelButton: true,
     cancelButtonColor: '#d33'
   }).then(async (result) => {
     if (result.isConfirmed) {
-      const res = await api.get("/api/user/destroytoken", {headers:{token: getToken()}});
-      if(res.status ===200){
+      const res = await api.get("/api/user/destroytoken", { headers: { token: getToken() } });
+      if (res.status === 200) {
         logout();
-        window.location.href='/'
-      }else{
-        Swal.fire(
-          'Ooops!',
-          'Não foi possivel sair',
-          'error'
-        )
+        window.location.href = '/';
+      } else {
+        Swal.fire('Ooops!', 'Não foi possível sair', 'error');
       }     
     }
-  })
+  });
 }

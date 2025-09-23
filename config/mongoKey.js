@@ -1,4 +1,5 @@
-dbPassword = 'mongodb+srv://User:123abc@cluster0.vmhur.mongodb.net/<dbname>?retryWrites=true&w=majority';
+const dbPassword = 'mongodb+srv://app:ghKasBtr74qMY3Tf@wine.mb5obin.mongodb.net/?retryWrites=true&w=majority&appName=wine'
+ ;
 
 module.exports = {
     mongoURI: dbPassword
